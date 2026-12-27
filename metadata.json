@@ -1,0 +1,5 @@
+{
+  "name": "Colab Archive Explorer",
+  "description": "Interactive archive browser, full-text search, and multi-page script reconstructor for the 576-page Colab-Archive PDF extraction.",
+  "requestFramePermissions": []
+}
