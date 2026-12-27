@@ -1,5 +1,9 @@
 # Harvest Studio
 
+https://ai.studio/apps/f75cd46e-3553-44be-97e9-94d5669b6e04
+
+
+
 A unified web scraping, multi-engine topic discovery, `robots.txt` & XML sitemap auditing, and Wayback Machine snapshot extraction workspace built with Node.js, Express, React, TypeScript, and Tailwind CSS.
 
 ## Features
