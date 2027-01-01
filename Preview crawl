@@ -1,0 +1,42 @@
+Harvest Studio
+Dataset (0)
+URL Crawler
+Topic Discovery
+Robots & Sitemaps
+Wayback Archive
+Wayback Machine CDX & Snapshot Extractor
+Query the Internet Archive CDX index for historical snapshots, inspect content digests, and extract archived pages directly through the crawler.
+
+Archived Target URL
+https://wikileaks.org/macron-emails
+Snapshots
+
+20
+Fetch Snapshots
+Snapshots found 20
+·
+Latest Archive Snapshot
+Save Snapshots
+Captured	Status	MIME Type	Bytes	Digest	Action
+2017-09-29 14:40	301	text/html	593	QH732FYSV7UM	Extract Snapshot
+2017-09-21 06:43	-	warc/revisit	627	LD2DJGWVFXWH	Extract Snapshot
+2017-09-19 04:28	200	text/html	13,562	YBYBTTG7GKAP	Extract Snapshot
+2017-09-14 16:25	200	text/html	13,340	LD2DJGWVFXWH	Extract Snapshot
+2017-09-13 20:39	301	text/html	591	QH732FYSV7UM	Extract Snapshot
+2017-09-10 06:01	-	warc/revisit	631	LD2DJGWVFXWH	Extract Snapshot
+2017-09-09 05:23	-	warc/revisit	735	YBYBTTG7GKAP	Extract Snapshot
+2017-09-03 13:47	200	text/html	13,338	LD2DJGWVFXWH	Extract Snapshot
+2017-09-03 03:41	200	text/html	13,510	PJ5URZHWSHJM	Extract Snapshot
+2017-08-30 10:46	-	warc/revisit	628	LD2DJGWVFXWH	Extract Snapshot
+2017-08-27 15:12	200	text/html	13,503	YBYBTTG7GKAP	Extract Snapshot
+2017-08-21 04:26	-	warc/revisit	628	LD2DJGWVFXWH	Extract Snapshot
+2017-08-17 21:24	200	text/html	13,560	YBYBTTG7GKAP	Extract Snapshot
+2017-08-07 17:20	200	text/html	13,337	LD2DJGWVFXWH	Extract Snapshot
+2017-08-07 17:19	-	warc/revisit	509	POPLDWWERZ2P	Extract Snapshot
+2017-08-07 17:19	-	warc/revisit	641	QH732FYSV7UM	Extract Snapshot
+2017-08-07 13:16	-	warc/revisit	630	LD2DJGWVFXWH	Extract Snapshot
+2017-08-07 11:43	200	text/html	13,557	YBYBTTG7GKAP	Extract Snapshot
+2017-07-31 12:37	200	text/html	13,353	LD2DJGWVFXWH	Extract Snapshot
+2017-07-31 10:05	200	text/html	13,307	OYOBQTF4HOAO	Extract Snapshot
+Harvest Studio
+Live server-side extraction · Browser-local dataset export
