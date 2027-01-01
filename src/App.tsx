@@ -2,17 +2,21 @@ import React, { useEffect, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { CrawlerView } from './components/CrawlerView.tsx';
 import { DatasetDrawer } from './components/DatasetDrawer.tsx';
+import { EmailCrawlerView } from './components/EmailCrawlerView.tsx';
+import { EmailLookupView } from './components/EmailLookupView.tsx';
 import { SiteAuditView } from './components/SiteAuditView.tsx';
 import { TopicSearchView } from './components/TopicSearchView.tsx';
 import { WaybackView } from './components/WaybackView.tsx';
 import type { CollectedDatasetItem } from './types.ts';
 
-type WorkspaceModule = 'crawler' | 'search' | 'audit' | 'wayback';
+type WorkspaceModule = 'crawler' | 'emails' | 'email-lookup' | 'search' | 'audit' | 'wayback';
 
 const DATASET_STORAGE_KEY = 'harvest_studio_dataset_v1';
 
 const NAV_ITEMS: Array<{ id: WorkspaceModule; label: string }> = [
   { id: 'crawler', label: 'URL Crawler' },
+  { id: 'emails', label: 'Email Crawler' },
+  { id: 'email-lookup', label: 'Email Lookup' },
   { id: 'search', label: 'Topic Discovery' },
   { id: 'audit', label: 'Robots & Sitemaps' },
   { id: 'wayback', label: 'Wayback Archive' },
@@ -151,6 +155,12 @@ export function App() {
       <main className="mx-auto w-full max-w-[1360px] flex-1 px-6 py-8">
         {activeModule === 'crawler' && (
           <CrawlerView crawlRequest={crawlRequest} onSaveItems={handleSaveItems} />
+        )}
+        {activeModule === 'emails' && (
+          <EmailCrawlerView onCrawlUrl={handleCrawlUrl} onSaveItems={handleSaveItems} />
+        )}
+        {activeModule === 'email-lookup' && (
+          <EmailLookupView onCrawlUrl={handleCrawlUrl} onSaveItems={handleSaveItems} />
         )}
         {activeModule === 'search' && (
           <TopicSearchView onCrawlUrl={handleCrawlUrl} onSaveItems={handleSaveItems} />

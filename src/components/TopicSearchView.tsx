@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, BookmarkPlus, ExternalLink, Plus, Search, X } from 'lucide-react';
-import type { CollectedDatasetItem, MultiSearchResponse } from '../types.ts';
+import type { CollectedDatasetItem, MultiSearchResponse, SearchEngineId } from '../types.ts';
 
 interface TopicSearchViewProps {
   onCrawlUrl: (url: string) => void;
@@ -17,14 +17,17 @@ const PRESET_TOPICS = [
 ];
 
 const ENGINES: Array<{
-  id: 'duckduckgo' | 'wikipedia' | 'hackernews' | 'wayback' | 'bing';
+  id: SearchEngineId;
   label: string;
 }> = [
   { id: 'duckduckgo', label: 'DuckDuckGo' },
-  { id: 'wikipedia', label: 'Wikipedia' },
-  { id: 'hackernews', label: 'Hacker News' },
-  { id: 'wayback', label: 'Internet Archive' },
   { id: 'bing', label: 'Bing' },
+  { id: 'google-wayback', label: 'Google (Wayback)' },
+  { id: 'github', label: 'GitHub' },
+  { id: 'hackernews', label: 'Hacker News' },
+  { id: 'stackexchange', label: 'Stack Overflow' },
+  { id: 'wikipedia', label: 'Wikipedia' },
+  { id: 'wayback', label: 'Internet Archive' },
 ];
 
 export const TopicSearchView: React.FC<TopicSearchViewProps> = ({
@@ -33,9 +36,13 @@ export const TopicSearchView: React.FC<TopicSearchViewProps> = ({
 }) => {
   const [topics, setTopics] = useState<string[]>(['Machine learning with Python']);
   const [topicInput, setTopicInput] = useState<string>('');
-  const [selectedEngines, setSelectedEngines] = useState<
-    Array<'duckduckgo' | 'bing' | 'wayback' | 'wikipedia' | 'hackernews'>
-  >(['duckduckgo', 'wikipedia', 'hackernews']);
+  const [selectedEngines, setSelectedEngines] = useState<SearchEngineId[]>([
+    'github',
+    'hackernews',
+    'wikipedia',
+    'stackexchange',
+    'duckduckgo',
+  ]);
   const [perEngineLimit, setPerEngineLimit] = useState<number>(6);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -52,7 +59,7 @@ export const TopicSearchView: React.FC<TopicSearchViewProps> = ({
     setTopics((prev) => prev.filter((item) => item !== t));
   };
 
-  const toggleEngine = (id: 'duckduckgo' | 'bing' | 'wayback' | 'wikipedia' | 'hackernews') => {
+  const toggleEngine = (id: SearchEngineId) => {
     setSelectedEngines((prev) =>
       prev.includes(id) ? (prev.length > 1 ? prev.filter((e) => e !== id) : prev) : [...prev, id],
     );

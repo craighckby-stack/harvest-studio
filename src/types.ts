@@ -46,17 +46,28 @@ export interface CrawlJobResponse {
   pages: CrawledPageResult[];
 }
 
+export type SearchEngineId =
+  | 'duckduckgo'
+  | 'bing'
+  | 'google-wayback'
+  | 'wayback'
+  | 'wikipedia'
+  | 'hackernews'
+  | 'github'
+  | 'stackexchange';
+
 export interface SearchEngineHit {
   url: string;
   urlHash: string;
   title: string;
   snippet: string;
-  engine: 'duckduckgo' | 'bing' | 'wayback' | 'wikipedia' | 'hackernews';
+  engine: SearchEngineId;
   topic: string;
+  matchType?: 'exact' | 'handle' | 'domain';
 }
 
 export interface EngineStatus {
-  engine: 'duckduckgo' | 'bing' | 'wayback' | 'wikipedia' | 'hackernews';
+  engine: SearchEngineId;
   ok: boolean;
   count: number;
   durationMs: number;
@@ -121,11 +132,101 @@ export interface WaybackSearchResponse {
   error?: string;
 }
 
+export interface EmailFinding {
+  email: string;
+  emailHash: string;
+  domain: string;
+  sources: Array<'mailto' | 'text' | 'obfuscated'>;
+  foundOnUrls: string[];
+  occurrences: number;
+  context?: string;
+}
+
+export interface EmailPageSummary {
+  url: string;
+  urlHash: string;
+  title: string;
+  status: number;
+  depth: number;
+  emailCount: number;
+  emails: string[];
+  error?: string;
+}
+
+export interface EmailCrawlResponse {
+  seedUrl: string;
+  targetHost: string;
+  maxDepth: number;
+  maxPages: number;
+  totalVisited: number;
+  totalEmails: number;
+  mailtoCount: number;
+  durationMs: number;
+  emails: EmailFinding[];
+  pages: EmailPageSummary[];
+}
+
+export interface DnsMxRecord {
+  exchange: string;
+  priority: number;
+}
+
+export interface EmailDnsReport {
+  domain: string;
+  validFormat: boolean;
+  isRoleAddress: boolean;
+  isDisposableDomain: boolean;
+  hasMx: boolean;
+  mxRecords: DnsMxRecord[];
+  spfRecord: string | null;
+  dmarcRecord: string | null;
+  mailProviderHint: string | null;
+  dnsError?: string;
+}
+
+export interface PublicProfileCheck {
+  service: 'gravatar' | 'openpgp';
+  found: boolean;
+  statusNote: string;
+  profileUrl?: string;
+  displayName?: string;
+  avatarUrl?: string;
+  details?: string;
+}
+
+export interface EmailBreachExposure {
+  provider: 'xposedornot' | 'leakcheck';
+  found: boolean;
+  count: number;
+  sources: Array<{ name: string; date?: string }>;
+  fields: string[];
+  statusNote: string;
+}
+
+export interface EmailLookupResponse {
+  query: string;
+  queryType: 'email' | 'domain';
+  domain: string;
+  isWebmailProvider: boolean;
+  handleQueried: string | null;
+  durationMs: number;
+  dns: EmailDnsReport | null;
+  domainSiteEmails: EmailFinding[];
+  domainPagesVisited: number;
+  siteSkippedReason: string | null;
+  waybackSkippedReason: string | null;
+  publicProfiles: PublicProfileCheck[];
+  breachChecks: EmailBreachExposure[];
+  searchHits: SearchEngineHit[];
+  engineStatuses: EngineStatus[];
+  wayback: WaybackSearchResponse | null;
+}
+
 export interface CollectedDatasetItem {
   id: string;
   url: string;
   urlHash: string;
-  sourceModule: 'crawler' | 'multi-search' | 'site-audit' | 'wayback';
+  sourceModule: 'crawler' | 'multi-search' | 'site-audit' | 'wayback' | 'email-crawler' | 'email-lookup';
   title: string;
   summary: string;
   collectedAt: string;
